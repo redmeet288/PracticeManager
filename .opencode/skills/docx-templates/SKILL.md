@@ -13,7 +13,7 @@ description: Create, validate and render DOCX templates with {{placeholders}} fo
 6. Манифест `<name>.json` содержит `code`, `document type`, `version`, `tokens`, `blocks`, `sections`, `SHA-256`.
 7. Договор: 3 секции, средняя — ландшафтная. Направление: 1 portrait-секция.
 8. Генерация разрешена только для `contract` и `direction`. Никогда не создавайте `characteristic`, `report`, `diary`, `individual-plan`, приказ, график и аттестационный лист.
-9. Проверка: `dotnet run --project tools/PracticeManager.Staff.Tools -- verify` — ноль незаполненных `{{`, число секций совпадает с манифестом.
+9. Проверка: `dotnet run --project PracticeManager.Staff.Tools -- verify` — ноль незаполненных `{{`, число секций совпадает с манифестом.
 10. Открытие в Word/LibreOffice делается вручную на машине с офисным пакетом; в CI достаточно OpenXML-проверки `ContractTests`.
 
-Полный словарь токенов — `references/placeholders.md`. Реализация — `DocxRenderer`, `DocxEditor` в `src/PracticeManager.Staff.Infrastructure/Documents/`.
+Полный словарь токенов — `references/placeholders.md`. Реализация — `DocxRenderer`, `DocxEditor` в `PracticeManager.Staff.Infrastructure/Documents/`.

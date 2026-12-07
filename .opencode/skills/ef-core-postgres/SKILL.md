@@ -27,8 +27,8 @@ description: Work with the shared practice_portal schema, migrations, snake_case
 
 ```powershell
 dotnet tool restore
-dotnet ef migrations add <Name> --project src/PracticeManager.Staff.Infrastructure --startup-project src/PracticeManager.Staff.Api
-dotnet ef database update --project src/PracticeManager.Staff.Infrastructure --startup-project src/PracticeManager.Staff.Api
+dotnet ef migrations add <Name> --project PracticeManager.Staff.Infrastructure --startup-project PracticeManager.Staff.Api
+dotnet ef database update --project PracticeManager.Staff.Infrastructure --startup-project PracticeManager.Staff.Api
 ```
 
 - Проверяйте миграцию на пустой временной БД перед влитием; не применяйте её к общей демо-базе вслепую.

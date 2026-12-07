@@ -1,20 +1,57 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: practice-portal-db
     environment:
       POSTGRES_DB: practice_portal
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: staff
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - practice-portal-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d practice_portal"]
+      test: ["CMD-SHELL", "pg_isready -U staff -d practice_portal"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+    restart: unless-stopped
+
+  staff-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=practice_portal;Username=staff;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY to a random secret of at least 32 characters}
+      Database__MigrateOnStartup: "true"
+      Cors__AllowedOrigins__0: http://localhost:${FRONTEND_PORT:-3100}
+      Integrations__Student__BaseUrl: ${STUDENT_API_URL:-http://host.docker.internal:5080/}
+      Integrations__Student__BearerToken: ${STUDENT_EVENT_TOKEN:-}
+      Integrations__Student__FileBearerToken: ${STUDENT_FILE_TOKEN:-}
+    ports:
+      - "${STAFF_PORT:-5081}:8080"
+    volumes:
+      - staff-storage:/app/storage
+      - staff-logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ${FRONTEND_CONTEXT:-../front/PracticeManager/frontend}
+      dockerfile: Dockerfile
+      args:
+        BACKEND_URL: ${STUDENT_API_URL:-http://host.docker.internal:5080}
+    environment:
+      STAFF_BACKEND_URL: http://staff-api:8080
+    ports:
+      - "${FRONTEND_PORT:-3100}:3000"
+    depends_on:
+      staff-api:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   practice-portal-data:
+  staff-storage:
+  staff-logs:

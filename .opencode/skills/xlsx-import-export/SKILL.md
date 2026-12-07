@@ -9,7 +9,7 @@ description: Work with ClosedXML curriculum import templates, preview to confirm
 
 ## Импорт учебного плана
 
-1. Шаблон создаётся командой `dotnet run --project tools/PracticeManager.Staff.Tools -- curriculum-template` и коммитится в `templates/`.
+1. Шаблон создаётся командой `dotnet run --project PracticeManager.Staff.Tools -- curriculum-template` и коммитится в `templates/`.
 2. Заголовки: `№`, `Профессиональный модуль`, `Вид практики`, `Наименование практики`, `Семестр`, `Курс`, `Часы`, `Дата начала`, `Дата окончания`. Парсер игнорирует лишние колонки.
 3. Загрузка — multipart `file`. `POST /curriculum-plans/import/preview` возвращает строки с `rowNumber`, `professionalModule`, `practiceType`, `name`, `semester`, `course`, `hours`, `plannedStart`, `plannedEnd`, `errors`, `warnings`.
 4. Строки с `errors` не применяются: подтверждение отвечает `422` «Исправьте ошибки в строках импорта». Ошибки привязаны к номеру строки (например, ключ `row3`).

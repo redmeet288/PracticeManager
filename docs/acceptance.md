@@ -1,5 +1,15 @@
 # Приёмка Staff API
 
+## Актуализация 07.12.2026
+
+Решение перенесено в Visual Studio-структуру с соседними C#-проектами в корне.
+Добавлена миграция `20261207181257_TeachingIntegration`, применённая к существующей БД.
+Новые контракты, их границы и примеры: `docs/integration/implementation-2026-12.md`.
+Текущий прогон: 111 unit + 74 integration, 185 успешно; build: 0 предупреждений/ошибок.
+В текущей среде локальный сервер PostgreSQL 18; PostgreSQL 16 остаётся целевым в Docker.
+Нижеследующий подробный чек-лист относится к исходной приёмке ноября и не является
+подтверждением полного сетевого тестирования с отдельным Student API.
+
 ## Условия проверки
 
 - Рабочий каталог: `E:\hiu\ychet_praktick\asp`. Путь из задания
@@ -31,7 +41,7 @@
 | `docker compose up -d db`: PostgreSQL 16 + healthcheck | 🟡 | `docker-compose.yml`: `postgres:16-alpine`, порт `5432`, healthcheck `pg_isready`. Сам запуск невозможен: Docker daemon недоступен |
 | Миграции применяются к пустой БД | ✅ | `dotnet ef database update ... --connection ...staff_acceptance_empty --no-build` → `Done`; `dotnet ef migrations list` → `20261125212130_InitialCreate`; временная БД удалена |
 | Seed выполняется один раз | 🟡 | `DemoDataSeeder.cs` возвращает управление, если `Users` не пусто; отдельного теста идемпотентности нет |
-| API слушает `http://localhost:5081` | ✅ | `dotnet run --project src/PracticeManager.Staff.Api --no-launch-profile --urls http://localhost:5081`; smoke-скрипт проходит |
+| API слушает `http://localhost:5081` | ✅ | `dotnet run --project PracticeManager.Staff.Api --no-launch-profile --urls http://localhost:5081`; smoke-скрипт проходит |
 | `/swagger` показывает Bearer; `/openapi.json` валиден | ✅ | `/swagger` → `200` (редирект на `/swagger/index.html`); `docs/openapi.json` распарсен, `components.securitySchemes.Bearer` присутствует |
 | `/health` → `200`, `/ready` → `200` с БД | ✅ | Прямые запросы: `200 ok` и `200 {"status":"ready"}`; тест `InfrastructureTests` |
 

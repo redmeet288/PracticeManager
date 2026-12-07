@@ -1,6 +1,6 @@
 # Шаблоны документов и таблиц
 
-Этот документ описывает, как устроены DOCX-шаблоны договора и направления, как работает рендер, как проверяются плейсхолдеры и как создаётся XLSX-шаблон импорта учебного плана. Источник фактов — `DocxRenderer`, `DocxEditor`, `TokenDictionary`, `TemplateManifest`, инструмент `tools/PracticeManager.Staff.Tools` и манифесты в каталоге `templates/`.
+Этот документ описывает, как устроены DOCX-шаблоны договора и направления, как работает рендер, как проверяются плейсхолдеры и как создаётся XLSX-шаблон импорта учебного плана. Источник фактов — `DocxRenderer`, `DocxEditor`, `TokenDictionary`, `TemplateManifest`, инструмент `PracticeManager.Staff.Tools` и манифесты в каталоге `templates/`.
 
 ## 1. Граница генерации
 
@@ -21,7 +21,7 @@ Staff-сервис генерирует DOCX только для двух док
 | `templates/direction.docx` | согласованный шаблон направления, одна секция |
 | `templates/contract.json` | манифест договора: код, токены, блоки, число секций, SHA-256 |
 | `templates/direction.json` | манифест направления |
-| `tools/PracticeManager.Staff.Tools/Program.cs` | создание и проверка шаблонов, создание XLSX-шаблона |
+| `PracticeManager.Staff.Tools/Program.cs` | создание и проверка шаблонов, создание XLSX-шаблона |
 | `docs/source/*.docx` | локальные исходники заказчика; игнорируются Git |
 | `storage/contracts/{id}/v{n}.docx` | неизменяемые сгенерированные версии договора |
 | `storage/imports/{planId}` | исходный XLSX, сохранённый при предпросмотре |
@@ -29,9 +29,9 @@ Staff-сервис генерирует DOCX только для двух док
 Команды инструмента:
 
 ```powershell
-dotnet run --project tools/PracticeManager.Staff.Tools -- normalize-templates
-dotnet run --project tools/PracticeManager.Staff.Tools -- verify
-dotnet run --project tools/PracticeManager.Staff.Tools -- curriculum-template
+dotnet run --project PracticeManager.Staff.Tools -- normalize-templates
+dotnet run --project PracticeManager.Staff.Tools -- verify
+dotnet run --project PracticeManager.Staff.Tools -- curriculum-template
 ```
 
 `normalize-templates` создаёт оба DOCX и оба манифеста заново. `verify` проверяет оба шаблона и возвращает код `2` при любом замечании. `curriculum-template` создаёт `curriculum-import.xlsx` с листом «Практики» и примером строки.

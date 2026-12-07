@@ -1,9 +1,13 @@
 # Интеграция со студенческим сервисом
 
+Обновление 07.12.2026: [новые контракты и режим отдельных БД](implementation-2026-12.md).
+Ниже сохранён исходный контракт общей БД; для сетевого режима Student используйте
+описанный отдельно приём событий и согласованные UUID, не прямой доступ к чужим файлам.
+
 Документ фиксирует контракт совместной работы двух сервисов с одной базой `practice_portal`
 (schema `public`, PostgreSQL 16). Staff-сервис — единственный владелец схемы и миграций.
 Студенческий сервис не создаёт, не переименовывает и не удаляет таблицы. Источник истины по
-схеме — `src/PracticeManager.Staff.Infrastructure/Data/Migrations/20261125212130_InitialCreate.cs`
+схеме — `PracticeManager.Staff.Infrastructure/Data/Migrations/20261125212130_InitialCreate.cs`
 и модель `AppDbContextModelSnapshot.cs`. HTTP-контракт описан в `docs/frontend-contract.md`.
 
 ## 1. Владение таблицами и правила записи
@@ -130,11 +134,11 @@ docker compose up -d db
 # ожидать healthy от pg_isready
 
 # 2. Staff: схема + миграции + seed
-dotnet ef database update --project src/PracticeManager.Staff.Infrastructure \
-  --startup-project src/PracticeManager.Staff.Api
+dotnet ef database update --project PracticeManager.Staff.Infrastructure \
+  --startup-project PracticeManager.Staff.Api
 
 # 3. Staff API
-dotnet run --project src/PracticeManager.Staff.Api --no-launch-profile --urls http://localhost:5081
+dotnet run --project PracticeManager.Staff.Api --no-launch-profile --urls http://localhost:5081
 
 # 4. Студенческий сервис — только после успешного /ready staff API
 ```

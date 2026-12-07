@@ -5,7 +5,7 @@ description: Work on the staff practice API controllers, DTOs, ProblemDetails, p
 
 # ASP.NET Staff API
 
-Используйте этот скилл при любой работе с HTTP-слоем `src/PracticeManager.Staff.Api`.
+Используйте этот скилл при любой работе с HTTP-слоем `PracticeManager.Staff.Api`.
 
 ## Слои
 

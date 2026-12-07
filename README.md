@@ -6,15 +6,19 @@ Backend-only сервис учебной части на ASP.NET Core 8. Сер�
 
 ## Состав
 
+Структура Visual Studio: файл решения и папки C#-проектов расположены рядом в корне,
+без промежуточных `src`, `tests`, `tools`. Веб-проект для запуска: `PracticeManager.Staff.Api`.
+Доработки по трём описаниям API: [контракт интеграции](docs/integration/implementation-2026-12.md).
+
 | Проект | Назначение |
 |---|---|
-| `src/PracticeManager.Staff.Domain` | Сущности, перечисления, доменные правила |
-| `src/PracticeManager.Staff.Application` | DTO, абстракции, сервисы, авторизация и бизнес-правила |
-| `src/PracticeManager.Staff.Infrastructure` | EF Core/Npgsql, миграции, файловое хранилище, DOCX/XLSX, аудит |
-| `src/PracticeManager.Staff.Api` | controllers, JWT, OpenAPI, health/readiness, composition root |
-| `tools/PracticeManager.Staff.Tools` | Генерация и проверка DOCX-шаблонов, XLSX-шаблона импорта |
-| `tests/PracticeManager.Staff.UnitTests` | xUnit-тесты хранилища и JSON-маппера |
-| `tests/PracticeManager.Staff.IntegrationTests` | WebApplicationFactory + Testcontainers с локальным fallback |
+| `PracticeManager.Staff.Domain` | Сущности, перечисления, доменные правила |
+| `PracticeManager.Staff.Application` | DTO, абстракции, сервисы, авторизация и бизнес-правила |
+| `PracticeManager.Staff.Infrastructure` | EF Core/Npgsql, миграции, файловое хранилище, DOCX/XLSX, аудит |
+| `PracticeManager.Staff.Api` | controllers, JWT, OpenAPI, health/readiness, composition root |
+| `PracticeManager.Staff.Tools` | Генерация и проверка DOCX-шаблонов, XLSX-шаблона импорта |
+| `PracticeManager.Staff.UnitTests` | xUnit-тесты бизнес-правил, документов, таблиц и хранилища |
+| `PracticeManager.Staff.IntegrationTests` | WebApplicationFactory + Testcontainers с локальным fallback |
 
 ## Требования
 
@@ -30,10 +34,16 @@ docker compose up -d db
 
 ## Запуск
 
+Запуск контейнеров, переменные и сохранение данных: [Docker](docs/docker.md).
+
+Команды выполняются из каталога с `PracticeManager.Staff.sln`. Нужен ASP.NET Core Runtime 8
+(он входит в .NET 8 SDK), одного .NET Runtime без ASP.NET недостаточно.
+
 ```powershell
 dotnet tool restore
-dotnet ef database update --project src/PracticeManager.Staff.Infrastructure --startup-project src/PracticeManager.Staff.Api
-dotnet run --project src/PracticeManager.Staff.Api
+$env:ASPNETCORE_ENVIRONMENT='Development'
+dotnet ef database update --project PracticeManager.Staff.Infrastructure --startup-project PracticeManager.Staff.Api
+dotnet run --project PracticeManager.Staff.Api
 ```
 
 API слушает `http://localhost:5081`:
@@ -85,9 +95,9 @@ $env:STAFF_TEST_DB_PASSWORD='postgres'
 ## Инструменты шаблонов
 
 ```powershell
-dotnet run --project tools/PracticeManager.Staff.Tools -- normalize-templates
-dotnet run --project tools/PracticeManager.Staff.Tools -- verify
-dotnet run --project tools/PracticeManager.Staff.Tools -- curriculum-template
+dotnet run --project PracticeManager.Staff.Tools -- normalize-templates
+dotnet run --project PracticeManager.Staff.Tools -- verify
+dotnet run --project PracticeManager.Staff.Tools -- curriculum-template
 ```
 
 `docs/source/*.docx` — локальные исходники, которые не коммитятся; в репозитории остаётся только `docs/source/README.md`.

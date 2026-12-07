@@ -21,8 +21,8 @@ $env:STAFF_TEST_FORCE_LOCAL='1'
 ## 2. Миграции на пустой БД
 
 ```powershell
-& $dotnet ef database update --project src/PracticeManager.Staff.Infrastructure --startup-project src/PracticeManager.Staff.Api --connection 'Host=localhost;Port=5432;Database=staff_verify_empty;Username=postgres;Password=postgres'
-& $dotnet ef migrations list --project src/PracticeManager.Staff.Infrastructure --startup-project src/PracticeManager.Staff.Api --no-build
+& $dotnet ef database update --project PracticeManager.Staff.Infrastructure --startup-project PracticeManager.Staff.Api --connection 'Host=localhost;Port=5432;Database=staff_verify_empty;Username=postgres;Password=postgres'
+& $dotnet ef migrations list --project PracticeManager.Staff.Infrastructure --startup-project PracticeManager.Staff.Api --no-build
 ```
 
 `HostAbortedException` из design-time host безвредна. Временную БД удалите после проверки.
@@ -38,7 +38,7 @@ $env:STAFF_TEST_FORCE_LOCAL='1'
 
 ## 4. Документы и таблицы
 
-- `dotnet run --project tools/PracticeManager.Staff.Tools -- verify` — ноль замечаний.
+- `dotnet run --project PracticeManager.Staff.Tools -- verify` — ноль замечаний.
 - `ContractTests` проверяет DOCX: 3 секции, средняя ландшафтная, отсутствие `{{`, версии 1 и 2 байт-идентичны для первой версии.
 - `ExcelServiceTests` проверяет жирную шапку, автофильтр, заморозку, формат дат и числовые values.
 - Не генерируйте characteristic/report/diary/individual-plan/приказ/график/аттестационный лист.
